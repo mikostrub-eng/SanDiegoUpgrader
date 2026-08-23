@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>San Diego Border Roleplay</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<div id="authScreen" class="auth-screen">
+
+    <div class="auth-box">
+
+        <div class="brand">
+            <div class="brand-icon">SD</div>
+
+            <div>
+                <div class="brand-name">
+                    SAN DIEGO
+                </div>
+
+                <div class="brand-sub">
+                    BORDER ROLEPLAY
+                </div>
+            </div>
+        </div>
+
+        <h1 id="authTitle">
+            Вход
+        </h1>
+
+        <p class="auth-description">
+            Войдите в свой аккаунт
+        </p>
+
+        <input
+            id="authUsername"
+            class="input"
+            type="text"
+            placeholder="Ваш ник"
+            maxlength="20"
+        >
+
+        <input
+            id="authPassword"
+            class="input"
+            type="password"
+            placeholder="Пароль"
+        >
+
+        <button
+            id="authButton"
+            class="main-button"
+            onclick="submitAuth()"
+        >
+            Войти
+        </button>
+
+        <button
+            id="authSwitch"
+            class="text-button"
+            onclick="switchAuthMode()"
+        >
+            Нет аккаунта? Зарегистрироваться
+        </button>
+
+        <div
+            id="authError"
+            class="message"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            SD
+        </div>
+
+        <div>
+            <div class="brand-name">
+                SAN DIEGO
+            </div>
+
+            <div class="brand-sub">
+                BORDER ROLEPLAY
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="header-right">
+
+        <div class="balance-box">
+
+            <div class="crystal"></div>
+
+            <div>
+                <div class="balance-title">
+                    BALANCE
+                </div>
+
+                <div
+                    id="headerBalance"
+                    class="balance-value"
+                >
+                    0
+                </div>
+            </div>
+
+        </div>
+
+        <button
+            class="profile-button"
+            onclick="openProfile()"
+        >
+            <span class="profile-icon">●</span>
+            Профиль
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ================= LAYOUT ================= -->
+
+<div class="layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-title">
+            MENU
+        </div>
+
+        <button
+            class="menu-button active"
+            onclick="showPage('upgrader', this)"
+        >
+            <span>◆</span>
+            Upgrader
+        </button>
+
+        <button
+            class="menu-button"
+            onclick="showPage('deposit', this)"
+        >
+            <span>＋</span>
+            Deposit
+        </button>
+
+        <button
+            class="menu-button"
+            onclick="showPage('withdraw', this)"
+        >
+            <span>↗</span>
+            Withdraw
+        </button>
+
+        <button
+            class="menu-button"
+            onclick="showPage('history', this)"
+        >
+            <span>◷</span>
+            History
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <!-- ================= UPGRADER ================= -->
+
+        <section
+            id="page-upgrader"
+            class="page"
+        >
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>
+                        Upgrader
+                    </h1>
+
+                    <p>
+                        Выберите множитель или процент
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="upgrade-card">
+
+
+                <!-- OPTIONS -->
+
+                <div class="options">
+
+                    <button
+                        class="option active"
+                        data-option="x2"
+                        onclick="selectOption(this)"
+                    >
+                        <strong>×2</strong>
+                        <small>50%</small>
+                    </button>
+
+
+                    <button
+                        class="option"
+                        data-option="x4"
+                        onclick="selectOption(this)"
+                    >
+                        <strong>×4</strong>
+                        <small>25%</small>
+                    </button>
+
+
+                    <button
+                        class="option"
+                        data-option="x8"
+                        onclick="selectOption(this)"
+                    >
+                        <strong>×8</strong>
+                        <small>12.5%</small>
+                    </button>
+
+
+                    <button
+                        class="option"
+                        data-option="p75"
+                        onclick="selectOption(this)"
+                    >
+                        <strong>75%</strong>
+                        <small>×1.5</small>
+                    </button>
+
+
+                    <button
+                        class="option"
+                        data-option="p55"
+                        onclick="selectOption(this)"
+                    >
+                        <strong>55%</strong>
+                        <small>×2.5</small>
+                    </button>
+
+
+                    <button
+                        class="option"
+                        data-option="p35"
+                        onclick="selectOption(this)"
+                    >
+                        <strong>35%</strong>
+                        <small>×5</small>
+                    </button>
+
+                </div>
+
+
+                <!-- WHEEL -->
+
+                <div class="wheel-section">
+
+                    <div class="wheel-wrapper">
+
+                        <div class="pointer"></div>
+
+                        <canvas
+                            id="wheelCanvas"
+                        ></canvas>
+
+                        <div class="wheel-center">
+                            <span>
+                                SPIN
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="game-controls">
+
+                        <div class="amount-row">
+
+                            <input
+                                id="upgradeAmount"
+                                class="amount-input"
+                                type="number"
+                                min="1"
+                                placeholder="Сумма"
+                            >
+
+                            <button
+                                class="max-button"
+                                onclick="setMaxAmount()"
+                            >
+                                MAX
+                            </button>
+
+                        </div>
+
+
+                        <button
+                            id="spinButton"
+                            class="spin-button"
+                            onclick="spinWheel()"
+                        >
+                            КРУТИТЬ
+                        </button>
+
+
+                        <div
+                            id="spinResult"
+                            class="spin-result"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DEPOSIT ================= -->
+
+        <section
+            id="page-deposit"
+            class="page hidden"
+        >
+
+            <div class="page-heading">
+
+                <h1>
+                    Deposit
+                </h1>
+
+                <p>
+                    Создайте заявку на пополнение
+                </p>
+
+            </div>
+
+
+            <div class="form-card">
+
+                <div class="form-title">
+                    Пополнение
+                </div>
+
+                <p class="form-description">
+                    Введите свой игровой ник и сумму.
+                    После отправки заявку проверит администратор.
+                </p>
+
+
+                <input
+                    id="depositGameUsername"
+                    class="input"
+                    placeholder="Игровой ник"
+                    maxlength="30"
+                >
+
+
+                <input
+                    id="depositAmount"
+                    class="input"
+                    type="number"
+                    min="1"
+                    placeholder="Сумма"
+                >
+
+
+                <button
+                    class="main-button"
+                    onclick="createDeposit()"
+                >
+                    ГОТОВО
+                </button>
+
+
+                <div
+                    id="depositMessage"
+                    class="message"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= WITHDRAW ================= -->
+
+        <section
+            id="page-withdraw"
+            class="page hidden"
+        >
+
+            <div class="page-heading">
+
+                <h1>
+                    Withdraw
+                </h1>
+
+                <p>
+                    Создайте заявку на вывод
+                </p>
+
+            </div>
+
+
+            <div class="form-card">
+
+                <div class="form-title">
+                    Вывод
+                </div>
+
+                <p class="form-description">
+                    Максимальная сумма вывода —
+                    100 000.
+                </p>
+
+
+                <input
+                    id="withdrawGameUsername"
+                    class="input"
+                    placeholder="Игровой ник"
+                    maxlength="30"
+                >
+
+
+                <input
+                    id="withdrawAmount"
+                    class="input"
+                    type="number"
+                    min="1"
+                    max="100000"
+                    placeholder="Сумма"
+                >
+
+
+                <button
+                    class="main-button"
+                    onclick="createWithdraw()"
+                >
+                    ГОТОВО
+                </button>
+
+
+                <div
+                    id="withdrawMessage"
+                    class="message"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HISTORY ================= -->
+
+        <section
+            id="page-history"
+            class="page hidden"
+        >
+
+            <div class="page-heading">
+
+                <h1>
+                    History
+                </h1>
+
+                <p>
+                    История ваших операций
+                </p>
+
+            </div>
+
+
+            <div
+                id="historyList"
+                class="history-card"
+            >
+                Загрузка...
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- ================= PROFILE DRAWER ================= -->
+
+<div
+    id="profileOverlay"
+    class="profile-overlay"
+    onclick="closeProfile(event)"
+>
+
+    <aside
+        class="profile-drawer"
+        onclick="event.stopPropagation()"
+    >
+
+        <div class="drawer-header">
+
+            <div>
+                <div class="drawer-title">
+                    Профиль
+                </div>
+
+                <div class="drawer-subtitle">
+                    Ваш аккаунт
+                </div>
+            </div>
+
+            <button
+                class="close-button"
+                onclick="closeProfile()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="profile-user-card">
+
+            <div class="profile-avatar">
+                ●
+            </div>
+
+            <div>
+
+                <div class="profile-label">
+                    USERNAME
+                </div>
+
+                <div
+                    id="profileUsername"
+                    class="profile-username"
+                >
+                    -
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-balance">
+
+            <div class="profile-label">
+                BALANCE
+            </div>
+
+            <div
+                id="profileBalance"
+                class="profile-balance-value"
+            >
+                0
+            </div>
+
+        </div>
+
+
+        <div class="profile-tabs">
+
+            <button
+                class="profile-tab active"
+                onclick="loadProfileTab('upgrades', this)"
+            >
+                Апгрейды
+            </button>
+
+            <button
+                class="profile-tab"
+                onclick="loadProfileTab('deposits', this)"
+            >
+                Депозиты
+            </button>
+
+            <button
+                class="profile-tab"
+                onclick="loadProfileTab('withdraws', this)"
+            >
+                Выводы
+            </button>
+
+        </div>
+
+
+        <div
+            id="profileHistory"
+            class="profile-history"
+        ></div>
+
+
+        <button
+            class="logout-button"
+            onclick="logout()"
+        >
+            Выйти
+        </button>
+
+    </aside>
+
+</div>
+
+
+<script src="/app.js"></script>
+
+</body>
+</html>
